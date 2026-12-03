@@ -55,6 +55,10 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script id="tailwind-config">
       tailwind.config = {
@@ -189,68 +193,22 @@
     </script>
   </head>
   <body class="bg-surface font-body-md text-on-surface">
-    <main
-      class="w-full min-h-screen bg-surface flex items-center justify-center"
-    >
+    <main class="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-primary px-5 py-8 sm:py-12">
       <div
-        class="flex flex-col w-full items-center justify-center p-gutter relative overflow-hidden"
-      >
-        <!-- Ambient -->
-        <div
-          class="absolute w-[500px] h-[500px] rounded-full bg-primary/5 blur-3xl pointer-events-none -top-32 -left-20"
-        ></div>
-        <div
-          class="absolute w-[400px] h-[400px] rounded-full bg-secondary/5 blur-3xl pointer-events-none -bottom-24 -right-20"
-        ></div>
-        <!-- Container Login -->
-        <div
-          class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-xl p-space-xl relative z-10"
-        >
-          <!-- Top System -->
-          <div class="flex items-center justify-between mb-space-lg">
-            <div class="flex items-center gap-space-sm">
-              <div
-                class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"
-              >
-                <span
-                  class="material-symbols-outlined text-headline-sm"
-                  style="font-variation-settings: &quot;FILL&quot; 1"
-                  >travel_explore</span
-                >
-              </div>
-              <div>
-                <span
-                  class="font-headline-sm text-headline-sm tracking-tight text-on-surface block leading-none"
-                  >TravelerKu</span
-                >
-                <span
-                  class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold"
-                  >Administrator</span
-                >
-              </div>
-            </div>
-            <span
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-tertiary-fixed-variant font-label-sm text-label-sm font-medium"
-            >
-              <span
-                class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
-              ></span>
-              Internal Portal
-            </span>
-          </div>
-          <!-- Header -->
-          <div class="mb-space-lg">
-            <h1 class="font-headline-md text-headline-md text-on-surface">
-              Masuk Portal Administrator
-            </h1>
-            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
-              Akses khusus staf dan manajemen operasional TravelerKu &amp;
-              Pastikan Anda memiliki kredensial resmi untuk masuk.
-            </p>
-          </div>
-          <!-- Form -->
+        aria-hidden="true"
+        class="absolute inset-0 -z-10 bg-cover bg-center mix-blend-overlay opacity-60"
+        style='background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCbCVtCk3RLu0HLS_nO4Um5L4vYeOaXwUp-A8jDdFQBSuMyo_rhAaRUw80QuqrnViOSzxxlcHthWgIQ1v6GX_Ntrv0x627j6wm2wmoFiEpvNlcBw6SfPSmODhEjJXoMrRr4-h6-66B2F1YvGd-AT-bxWZyfLgbNTnI-zsFUQ6URF4RshHoU73arSFs_PIpzgQDZJ4NQa9I5-rCbe0Ksrrbt39CtPPq1NLAl0yEHvuY&quot;);'
+      ></div>
+      <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-tr from-primary/90 via-on-surface/80 to-primary/50"></div>
+
+      <div class="w-full max-w-md rounded-lg border border-white/40 bg-black/20 p-5 text-white sm:p-7">
+        <div class="mb-6 text-center">
+          <p class="mb-2 font-label-md text-white/80">TravelerKu Admin</p>
+          <h1 class="text-2xl sm:text-3xl" style="font-family: Poppins, sans-serif">Selamat Datang</h1>
+        </div>
+
           <form
-            class="space-y-space-md"
+            class="flex flex-col gap-4"
             id="adminLoginForm"
             onsubmit="
               event.preventDefault();
@@ -260,19 +218,19 @@
             <!-- Input: Email-->
             <div class="space-y-1.5">
               <label
-                class="block font-label-md text-label-md text-on-surface"
+                class="block font-label-md text-label-md text-white"
                 for="adminEmail"
               >
-                ID Admin / Email Resmi Perusahaan
+                Email Admin
               </label>
               <div class="relative flex items-center">
                 <span
-                  class="material-symbols-outlined absolute left-3.5 text-outline text-headline-sm pointer-events-none select-none"
+                  class="material-symbols-outlined absolute left-3.5 text-white/80 text-headline-sm pointer-events-none select-none"
                 >
                   badge
                 </span>
                 <input
-                  class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-lg text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all"
+                  class="w-full pl-11 pr-4 py-3 rounded-lg border border-white/40 bg-black/25 text-white font-body-sm text-body-sm placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white/70 transition-colors"
                   id="adminEmail"
                   placeholder="nama.staf@travelerku.id"
                   required=""
@@ -284,7 +242,7 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
                 <label
-                  class="block font-label-md text-label-md text-on-surface"
+                  class="block font-label-md text-label-md text-white"
                   for="adminPassword"
                 >
                   Kata Sandi
@@ -292,12 +250,12 @@
               </div>
               <div class="relative flex items-center">
                 <span
-                  class="material-symbols-outlined absolute left-3.5 text-outline text-headline-sm pointer-events-none select-none"
+                  class="material-symbols-outlined absolute left-3.5 text-white/80 text-headline-sm pointer-events-none select-none"
                 >
                   lock
                 </span>
                 <input
-                  class="w-full pl-11 pr-11 py-3 bg-surface-container-low rounded-lg text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all"
+                  class="w-full pl-11 pr-11 py-3 rounded-lg border border-white/40 bg-black/25 text-white font-body-sm text-body-sm placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white/70 transition-colors"
                   id="adminPassword"
                   placeholder="••••••••••••"
                   required=""
@@ -305,7 +263,7 @@
                 />
                 <button
                   aria-label="Tampilkan atau sembunyikan sandi"
-                  class="absolute right-3.5 text-outline hover:text-on-surface transition-colors flex items-center justify-center p-0.5"
+                  class="absolute right-3.5 text-white/80 hover:text-white transition-colors flex items-center justify-center p-0.5"
                   onclick="togglePasswordVisibility()"
                   type="button"
                 >
@@ -322,28 +280,24 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
                 <label
-                  class="block font-label-md text-label-md text-on-surface"
+                  class="block font-label-md text-label-md text-white"
                   for="admin2FA"
                 >
                   Kode Keamanan 2FA
-                  <span
-                    class="text-on-surface-variant font-label-sm text-label-sm font-normal"
-                    >(Authenticator ID)</span
-                  >
                 </label>
                 <span
-                  class="font-label-sm text-label-sm text-on-surface-variant"
+                  class="font-label-sm text-label-sm text-white/90"
                   >6-Digit PIN</span
                 >
               </div>
               <div class="relative flex items-center">
                 <span
-                  class="material-symbols-outlined absolute left-3.5 text-outline text-headline-sm pointer-events-none select-none"
+                  class="material-symbols-outlined absolute left-3.5 text-white/80 text-headline-sm pointer-events-none select-none"
                 >
                   verified_user
                 </span>
                 <input
-                  class="w-full pl-11 pr-4 py-3 bg-surface-container-low rounded-lg text-on-surface font-body-sm text-body-sm tracking-widest placeholder:tracking-normal placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all"
+                  class="w-full pl-11 pr-4 py-3 rounded-lg border border-white/40 bg-black/25 text-white font-body-sm text-body-sm tracking-widest placeholder:tracking-normal placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white/70 transition-colors"
                   id="admin2FA"
                   maxlength="6"
                   pattern="[0-9]{6}"
@@ -353,7 +307,7 @@
               </div>
             </div>
             <!-- Checkbox: Remember Session -->
-            <div class="flex items-center justify-between pt-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <label
                 class="flex items-center gap-2.5 cursor-pointer select-none"
               >
@@ -362,12 +316,12 @@
                   id="rememberSession"
                   type="checkbox"
                 />
-                <span class="font-body-sm text-body-sm text-on-surface-variant"
+                <span class="font-body-sm text-body-sm text-white/90"
                   >Ingat sesi perangkat ini</span
                 >
               </label>
               <a
-                class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors"
+                class="font-label-md text-label-md text-white underline underline-offset-4"
                 href="javascript:void(0)"
                 onclick="
                   alert(
@@ -381,54 +335,31 @@
             <!-- Button -->
             <div class="pt-2">
               <button
-                class="w-full py-3.5 px-6 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary shadow-md hover:shadow-lg transition-all active:scale-[0.99]"
+                class="w-full py-3 px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary-container transition-colors"
                 id="submitButton"
                 type="submit"
               >
-              
-                  <span>Masuk ke Dashboard Operasional</span>
+
+                  <span>Masuk sebagai Admin</span>
                   <span class="material-symbols-outlined text-headline-sm"
                     >arrow_forward</span
                   >
-                
+
               </button>
             </div>
           </form>
-          <div class="my-space-lg flex items-center justify-center">
-            <div class="w-full h-px bg-surface-variant"></div>
-          </div>
-          <!-- Footer Isi -->
-          <div
-            class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
-          >
-            <a
-              class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
+
+        <div class="mt-6 text-center">
+          <a
+              class="inline-flex items-center gap-1 font-label-md text-label-md text-white underline underline-offset-4"
               href="formlogin.html"
               onclick="history.back()"
             >
               <span class="material-symbols-outlined text-label-md"
                 >arrow_back</span
               >
-              Halaman Utama User / TravelerKu
+              Kembali ke login pengguna
             </a>
-            <div
-              class="inline-flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm"
-            >
-              <span
-                class="material-symbols-outlined text-body-sm text-primary"
-                style="font-variation-settings: &quot;FILL&quot; 1"
-                >shield</span
-              >
-              <span>Enkripsi</span>
-            </div>
-          </div>
-        </div>
-        <!-- System notice -->
-        <div class="mt-space-md text-center max-w-sm">
-          <p class="font-label-sm text-label-sm text-on-surface-variant">
-            Aktivitas portal dipantau secara berkala &amp; Segala bentuk akses
-            tanpa otorisasi sah akan dicatat dan ditindaklanjuti.
-          </p>
         </div>
       </div>
     </main>
