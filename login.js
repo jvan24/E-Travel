@@ -94,3 +94,39 @@ async function handleUserLogin() {
     button.disabled = false;
   }
 }
+
+// Pendaftaran akun baru (register.html)
+async function handleRegister() {
+  const nama = document.getElementById("namaInput").value;
+  const email = document.getElementById("emailInput").value;
+  const password = document.getElementById("passwordInput").value;
+  const konfirmasi = document.getElementById("confirmInput").value;
+  const button = document.getElementById("registerSubmitButton");
+
+  if (password !== konfirmasi) {
+    alert("Konfirmasi password tidak sama.");
+    return;
+  }
+
+  const originalContent = button.innerHTML;
+  button.innerHTML = `<span>Memproses pendaftaran...</span>`;
+  button.disabled = true;
+
+  try {
+    const response = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nama, email, password })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Pendaftaran gagal");
+
+    alert("Pendaftaran berhasil. Silakan masuk.");
+    window.location.href = "/formlogin.html";
+  } catch (error) {
+    alert(error.message);
+    button.innerHTML = originalContent;
+    button.disabled = false;
+  }
+}

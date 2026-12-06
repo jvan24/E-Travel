@@ -2,7 +2,7 @@
 
 Website e-travel untuk **mencari, memilih, dan memesan** tiket pesawat dan hotel secara online, dengan konsep seperti Traveloka. Proyek tugas kelompok yang dikembangkan dengan model SDLC **Waterfall**.
 
-> **Status:** frontend dan database sudah tersedia. Backend (Node.js + Express) masih dalam pengerjaan.
+> **Status:** frontend, database, dan backend autentikasi (daftar, login, logout, proteksi halaman per peran) sudah berjalan. API pencarian, pemesanan, voucher, dan pembayaran masih dalam pengerjaan.
 
 ## Fitur
 
@@ -23,9 +23,9 @@ Pencarian bisa dipakai tanpa login. Login diminta saat user akan memesan.
 | Lapisan | Teknologi |
 |---------|-----------|
 | Frontend | HTML, CSS, JavaScript |
-| Backend | Node.js, Express *(segera)* |
+| Backend | Node.js, Express |
 | Database | MySQL 8 |
-| Keamanan | bcrypt (hash password), express-session *(segera)* |
+| Keamanan | bcrypt (hash password), express-session (cookie httpOnly) |
 
 ## Struktur Folder
 
@@ -39,11 +39,19 @@ E-Travel/
 │   ├── Transaksi.html        # halaman transaksi
 │   ├── config.js
 │   └── tran.js
+├── backend/
+│   ├── config/db.js        # koneksi MySQL
+│   ├── middleware/auth.js  # penjaga halaman (login / admin)
+│   ├── routes/auth.js      # API daftar, login, logout
+│   ├── server.js
+│   └── .env.example        # contoh konfigurasi
 ├── database/
 │   ├── schema.sql      # struktur database (12 tabel)
 │   └── seed.sql        # data dummy untuk demo
 ├── formlogin.html      # halaman login user
 ├── loginadmin.html     # halaman login admin
+├── register.html       # halaman daftar akun
+├── auth.js             # tombol Keluar + cek sesi di dashboard
 ├── login.js
 ├── script.js
 └── README.md
@@ -68,6 +76,31 @@ mysql -u root -p travel_db < database/seed.sql
 ```
 
 > **Perhatian:** `schema.sql` diawali `DROP DATABASE IF EXISTS travel_db`, sehingga menjalankannya akan **menghapus seluruh data lama**. Aman untuk development, tetapi jangan dijalankan ulang jika ada data yang ingin dipertahankan.
+
+## Menjalankan Backend
+
+Jalankan database dulu (bagian di atas), lalu:
+
+```bash
+cd backend
+cp .env.example .env     # Windows: copy .env.example .env
+# isi DB_PASSWORD dan SESSION_SECRET di file .env
+npm install
+npm start
+```
+
+Buka **http://localhost:3000**. Server berhenti dengan pesan jelas jika `.env` belum lengkap, dan menampilkan peringatan jika MySQL belum bisa dihubungi.
+
+Agar bisa diakses dari HP/laptop teman di Wi-Fi yang sama, buka `http://IP-LAPTOP:3000` (cek IP dengan `ipconfig`) dan izinkan port 3000 di firewall.
+
+| Endpoint | Fungsi |
+|----------|--------|
+| `POST /api/auth/register` | Daftar akun baru (peran selalu `user`) |
+| `POST /api/auth/login` | Login, mengembalikan `role` |
+| `GET /api/auth/me` | Data user yang sedang login |
+| `POST /api/auth/logout` | Keluar |
+
+Folder `/User` hanya bisa dibuka setelah login, dan `/Admin` hanya untuk admin. Login dibatasi 5 kali gagal per 15 menit per email dan alamat IP.
 
 ## Akun Demo
 
@@ -127,7 +160,8 @@ Setelah login, sistem memeriksa `role`: user diarahkan ke beranda, admin ke dash
 - [x] Desain: sitemap, flowchart, ERD
 - [x] Database: `schema.sql` dan `seed.sql`
 - [x] Frontend: halaman login, dashboard user dan admin, halaman transaksi
-- [ ] Fase 1: login, cari penerbangan, voucher, pembayaran simulasi, e-ticket
+- [x] Backend autentikasi: daftar, login, logout, proteksi halaman
+- [ ] Fase 1: cari penerbangan, voucher, pembayaran simulasi, e-ticket
 - [ ] Fase 2: pilih kursi, simpan penerbangan, notifikasi pembayaran
 - [ ] Fase 3: modul hotel
 - [ ] Pengujian dan dokumentasi akhir
