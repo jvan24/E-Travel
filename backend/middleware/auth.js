@@ -22,4 +22,17 @@ function requireAdmin(req, res, next) {
   return next();
 }
 
-module.exports = { requireLogin, requireAdmin };
+// Versi untuk API: membalas JSON (bukan redirect)
+function apiLogin(req, res, next) {
+  if (req.session && req.session.user) return next();
+  return res.status(401).json({ message: 'Silakan login terlebih dahulu' });
+}
+
+function apiAdmin(req, res, next) {
+  const user = req.session && req.session.user;
+  if (!user) return res.status(401).json({ message: 'Silakan login terlebih dahulu' });
+  if (user.role !== 'admin') return res.status(403).json({ message: 'Hanya untuk administrator' });
+  return next();
+}
+
+module.exports = { requireLogin, requireAdmin, apiLogin, apiAdmin };

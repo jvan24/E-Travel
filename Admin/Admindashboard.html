@@ -123,15 +123,15 @@
             >search</span
           ><input
             class="bg-transparent border-none outline-none text-body-md text-on-surface placeholder:text-outline w-64"
-            placeholder="Cari data admin, pesanan, atau rute..."
+            id="cariAdmin" placeholder="Cari di tabel yang sedang tampil..."
             type="text"
           />
         </div>
         <div class="flex items-center gap-space-md">
-          <span
-            class="material-symbols-outlined text-on-surface-variant cursor-pointer"
-            >notifications</span
-          >
+          <button type="button" id="lonceng" title="Pesanan menunggu pembayaran" class="relative flex items-center text-on-surface-variant">
+            <span class="material-symbols-outlined">notifications</span>
+            <span id="badgeLonceng" class="hidden absolute -top-1 -right-1 bg-error text-on-error text-[10px] leading-none rounded-full px-1.5 py-1"></span>
+          </button>
           <div
             class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
           >
@@ -145,872 +145,136 @@
         <div class="flex flex-col w-full pb-24">
           <div class="px-8 pt-8 pb-4 flex items-center justify-between">
             <div>
-              <span class="text-label-md uppercase tracking-wider text-outline"
-                >Ringkasan Sistem</span
-              >
-              <h1 class="text-headline-lg text-on-surface mt-1">
-                Dashboard Administrator
-              </h1>
+              <span class="text-label-md uppercase tracking-wider text-outline">Ringkasan Sistem</span>
+              <h1 id="judulHalaman" class="text-headline-lg text-on-surface mt-1">Dashboard Administrator</h1>
             </div>
             <div class="flex items-center gap-4">
-              <div
-                class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-xl"
-              >
-                <span class="material-symbols-outlined text-primary text-[20px]"
-                  >calendar_today</span
-                >
-                <span class="text-body-sm text-on-surface font-medium"
-                  >Hari Ini: 5 Nov 2026</span
-                >
+              <div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-xl">
+                <span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+                <span id="hariIni" class="text-body-sm text-on-surface font-medium"></span>
               </div>
-              <button
-                class="bg-primary text-on-primary px-5 py-2.5 rounded-xl font-label-lg hover:bg-primary-container transition-all flex items-center gap-2 shadow-md shadow-primary/20"
-              >
+              <button type="button" id="btnTambah" class="bg-primary text-on-primary px-5 py-2.5 rounded-xl font-label-lg hover:bg-primary-container transition-all flex items-center gap-2 shadow-md shadow-primary/20">
                 <span class="material-symbols-outlined text-[20px]">add</span>
                 Tambah Entri Baru
               </button>
             </div>
           </div>
-          <!-- Kelola Pendapatan -->
-          <div class="px-8 grid grid-cols-4 gap-6 mb-8">
-            <div
-              class="bg-surface-container-low rounded-2xl p-6 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
-            >
-              <div
-                class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/10 rounded-full group-hover:scale-125 transition-transform duration-500"
-              ></div>
-              <div class="flex items-center justify-between mb-4">
-                <div
-                  class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary"
-                >
-                  <span
-                    class="material-symbols-outlined text-[24px]"
-                    style="font-variation-settings: &quot;FILL&quot; 1"
-                    >shopping_cart</span
-                  >
-                </div>
-                <span
-                  class="text-label-md text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold flex items-center gap-1"
-                >
-                  <span class="material-symbols-outlined text-[14px]"
-                    >trending_up</span
-                  >
-                  +12.4%
-                </span>
-              </div>
-              <span class="text-label-md text-outline block mb-1"
-                >Total Pesanan Aktif</span
-              >
-              <h3 class="text-headline-md text-on-surface">1,482</h3>
-              <div
-                class="mt-4 pt-4 border-t border-surface-container flex items-center justify-between text-body-sm text-outline"
-              >
-                <span>Menunggu konfirmasi</span>
-                <span class="text-on-surface font-medium">38 pesanan</span>
-              </div>
-            </div>
-            <div
-              class="bg-surface-container-low rounded-2xl p-6 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
-            >
-              <div
-                class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary/10 rounded-full group-hover:scale-125 transition-transform duration-500"
-              ></div>
-              <div class="flex items-center justify-between mb-4">
-                <div
-                  class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary"
-                >
-                  <span
-                    class="material-symbols-outlined text-[24px]"
-                    style="font-variation-settings: &quot;FILL&quot; 1"
-                    >payments</span
-                  >
-                </div>
-                <span
-                  class="text-label-md text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold flex items-center gap-1"
-                >
-                  <span class="material-symbols-outlined text-[14px]"
-                    >trending_up</span
-                  >
-                  +8.2%
-                </span>
-              </div>
-              <span class="text-label-md text-outline block mb-1"
-                >Pendapatan Bulan Ini</span
-              >
-              <h3 class="text-headline-md text-on-surface">Rp 842.5 Jt</h3>
-              <div
-                class="mt-4 pt-4 border-t border-surface-container flex items-center justify-between text-body-sm text-outline"
-              >
-                <span>Target bulanan</span>
-                <span class="text-on-surface font-medium">84% tercapai</span>
-              </div>
-            </div>
-            <div
-              class="bg-surface-container-low rounded-2xl p-6 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
-            >
-              <div
-                class="absolute -right-6 -bottom-6 w-24 h-24 bg-tertiary-container/10 rounded-full group-hover:scale-125 transition-transform duration-500"
-              ></div>
-              <div class="flex items-center justify-between mb-4">
-                <div
-                  class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary"
-                >
-                  <span
-                    class="material-symbols-outlined text-[24px]"
-                    style="font-variation-settings: &quot;FILL&quot; 1"
-                    >local_offer</span
-                  >
-                </div>
-                <span
-                  class="text-label-md text-primary bg-primary-fixed px-2.5 py-1 rounded-full font-semibold"
-                  >Active</span
-                >
-              </div>
-              <span class="text-label-md text-outline block mb-1"
-                >Voucher Digunakan</span
-              >
-              <h3 class="text-headline-md text-on-surface">542 Kupon</h3>
-              <div
-                class="mt-4 pt-4 border-t border-surface-container flex items-center justify-between text-body-sm text-outline"
-              >
-                <span>Diskon total</span>
-                <span class="text-on-surface font-medium">Rp 45.2 Jt</span>
-              </div>
-            </div>
-            <div
-              class="bg-surface-container-low rounded-2xl p-6 shadow-sm hover:shadow-md transition-all relative overflow-hidden group"
-            >
-              <div
-                class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary-container/20 rounded-full group-hover:scale-125 transition-transform duration-500"
-              ></div>
-              <div class="flex items-center justify-between mb-4">
-                <div
-                  class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-on-surface-variant"
-                >
-                  <span
-                    class="material-symbols-outlined text-[24px]"
-                    style="font-variation-settings: &quot;FILL&quot; 1"
-                    >hotel</span
-                  >
-                </div>
-                <span
-                  class="text-label-md text-primary bg-primary-fixed px-2.5 py-1 rounded-full font-semibold"
-                  >Partner</span
-                >
-              </div>
-              <span class="text-label-md text-outline block mb-1"
-                >Hotel Terdaftar</span
-              >
-              <h3 class="text-headline-md text-on-surface">1,120</h3>
-              <div
-                class="mt-4 pt-4 border-t border-surface-container flex items-center justify-between text-body-sm text-outline"
-              >
-                <span>Okupansi rata-rata</span>
-                <span class="text-on-surface font-medium">78.4%</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-8 grid grid-cols-12 gap-6 mb-8">
-            <div
-              class="col-span-8 bg-surface-container-low rounded-2xl p-6 shadow-sm"
-            >
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h3 class="text-headline-sm text-on-surface">
-                    Grafik Performa Pendapatan
-                  </h3>
-                  <p class="text-body-sm text-outline">
-                    Tren transaksi harian dalam 7 hari terakhir
-                  </p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button
-                    class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-label-md font-semibold"
-                  >
-                    7 Hari
-                  </button>
-                  <button
-                    class="px-3 py-1.5 rounded-lg text-outline hover:bg-surface-container text-label-md"
-                  >
-                    30 Hari
-                  </button>
-                </div>
-              </div>
-              <div
-                class="h-64 w-full flex items-end justify-between gap-4 pt-6 px-4"
-              >
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[40%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Sen</span>
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[65%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Sel</span>
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[50%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Rab</span>
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[80%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Kam</span>
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary rounded-t-lg h-[95%] transition-all relative shadow-lg shadow-primary/30"
-                  ></div>
-                  <span class="text-label-md text-on-surface font-semibold"
-                    >Jum</span
-                  >
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[75%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Sab</span>
-                </div>
-                <div
-                  class="w-full flex flex-col items-center gap-2 h-full justify-end group"
-                >
-                  <div
-                    class="w-full bg-primary/20 rounded-t-lg h-[60%] group-hover:bg-primary transition-all relative"
-                  ></div>
-                  <span class="text-label-md text-outline">Min</span>
-                </div>
-              </div>
-            </div>
-            <div
-              class="col-span-4 bg-surface-container-low rounded-2xl p-6 shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <h3 class="text-headline-sm text-on-surface mb-1">
-                  Aktivitas Sistem
-                </h3>
-                <p class="text-body-sm text-outline mb-6">
-                  Log pembaruan data real-time
-                </p>
-                <div class="space-y-4">
-                  <div class="flex items-start gap-3">
-                    <div
-                      class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0 mt-0.5"
-                    >
-                      <span class="material-symbols-outlined text-[16px]"
-                        >flight</span
-                      >
-                    </div>
-                    <div>
-                      <p class="text-body-sm text-on-surface font-medium">
-                        Penerbangan GA-421 diperbarui
-                      </p>
-                      <span class="text-label-md text-outline"
-                        >2 menit yang lalu</span
-                      >
-                    </div>
+          <section id="sec-dashboard" data-sec>
+            <div id="kartuStat" class="px-8 grid grid-cols-4 gap-6 mb-8"></div>
+            <div class="px-8 grid grid-cols-3 gap-6 mb-8">
+              <div class="col-span-2 bg-surface-container-low rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                  <div>
+                    <h3 class="text-headline-sm text-on-surface">Grafik Pendapatan</h3>
+                    <p id="subGrafik" class="text-body-sm text-outline">Pembayaran lunas per hari</p>
                   </div>
-                  <div class="flex items-start gap-3">
-                    <div
-                      class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary shrink-0 mt-0.5"
-                    >
-                      <span class="material-symbols-outlined text-[16px]"
-                        >hotel</span
-                      >
-                    </div>
-                    <div>
-                      <p class="text-body-sm text-on-surface font-medium">
-                        Hotel Kita menambah kuota kamar
-                      </p>
-                      <span class="text-label-md text-outline"
-                        >15 menit yang lalu</span
-                      >
-                    </div>
-                  </div>
-                  <div class="flex items-start gap-3">
-                    <div
-                      class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0 mt-0.5"
-                    >
-                      <span class="material-symbols-outlined text-[16px]"
-                        >local_offer</span
-                      >
-                    </div>
-                    <div>
-                      <p class="text-body-sm text-on-surface font-medium">
-                        Voucher PROMO2026 diaktifkan
-                      </p>
-                      <span class="text-label-md text-outline"
-                        >1 jam yang lalu</span
-                      >
-                    </div>
+                  <div class="flex gap-2">
+                    <button type="button" data-hari="7" class="px-3 py-1 rounded-lg text-label-md bg-primary text-on-primary">7 Hari</button>
+                    <button type="button" data-hari="30" class="px-3 py-1 rounded-lg text-label-md bg-surface-container-high text-on-surface-variant">30 Hari</button>
                   </div>
                 </div>
+                <div id="grafik" class="h-64 flex items-end gap-1"></div>
               </div>
-              <button
-                class="w-full py-2.5 rounded-xl bg-surface-container-high text-on-surface text-label-lg hover:bg-surface-container-highest transition-all mt-4"
-              >
-                Lihat Semua Log
-              </button>
+              <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
+                <h3 class="text-headline-sm text-on-surface">Aktivitas Sistem</h3>
+                <p class="text-body-sm text-outline mb-4">Notifikasi terbaru yang dikirim ke pengguna</p>
+                <div id="aktivitas" class="flex flex-col gap-4"></div>
+              </div>
             </div>
-          </div>
-          <!-- Kelola Penerbangan -->
-          <div class="px-8 mb-8">
+          </section>
+          <section id="sec-penerbangan" data-sec class="hidden px-8 mb-8">
             <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
-                  <h3 class="text-headline-sm text-on-surface">
-                    Kelola Penerbangan Aktif
-                  </h3>
-                  <p class="text-body-sm text-outline">
-                    Daftar jadwal penerbangan komersial dan status operasional
-                  </p>
+                  <h3 class="text-headline-sm text-on-surface">Kelola Penerbangan</h3>
+                  <p class="text-body-sm text-outline">Jadwal penerbangan, kursi, dan harga</p>
                 </div>
-                <div class="flex items-center gap-3">
-                  <div
-                    class="bg-surface px-4 py-2 rounded-xl flex items-center gap-2"
-                  >
-                    <span
-                      class="material-symbols-outlined text-outline text-[20px]"
-                      >filter_list</span
-                    >
-                    <span class="text-body-sm text-on-surface"
-                      >Filter Maskapai</span
-                    >
-                  </div>
-                  <button
-                    class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all"
-                  >
-                    + Tambah Rute
-                  </button>
-                </div>
+                <div class="flex items-center gap-3"><button type="button" data-tambah="flight" class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all">+ Tambah Rute</button></div>
               </div>
               <div class="overflow-x-auto scrollbar-custom">
                 <table class="w-full text-left border-collapse">
                   <thead>
-                    <tr
-                      class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider"
-                    >
-                      <th class="py-4 px-4">Maskapai / Rute</th>
-                      <th class="py-4 px-4">Kode Penerbangan</th>
-                      <th class="py-4 px-4">Jadwal Keberangkatan</th>
-                      <th class="py-4 px-4">Kapasitas Kursi</th>
-                      <th class="py-4 px-4">Status</th>
-                      <th class="py-4 px-4 text-right">Aksi</th>
+                    <tr class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider">
+                      <th class="py-4 px-4">Maskapai / Rute</th><th class="py-4 px-4">Kode Penerbangan</th><th class="py-4 px-4">Jadwal Keberangkatan</th><th class="py-4 px-4">Kursi Terisi</th><th class="py-4 px-4">Status</th><th class="py-4 px-4 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody
-                    class="text-body-sm text-on-surface divide-y divide-surface-container"
-                  >
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center font-bold text-primary"
-                        >
-                          GA
-                        </div>
-                        <div>
-                          <div class="font-medium">Garuda Indonesia</div>
-                          <div class="text-outline text-[12px]">
-                            CGK (Jakarta) -&gt; DPS (Bali)
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 font-mono font-medium">GA-421</td>
-                      <td class="py-4 px-4">
-                        <div>24 Okt 2026, 08:30</div>
-                        <div class="text-outline text-[12px]">
-                          Estimasi tiba: 11:15 WITA
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="flex items-center gap-2">
-                          <div
-                            class="w-24 bg-surface-container-high h-2 rounded-full overflow-hidden"
-                          >
-                            <div class="bg-primary h-full w-[85%]"></div>
-                          </div>
-                          <span class="text-[12px] text-outline">162/180</span>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="inline-flex items-center justify-center whitespace-nowrap bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >On Time</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center font-bold text-secondary"
-                        >
-                          QZ
-                        </div>
-                        <div>
-                          <div class="font-medium">AirAsia Indonesia</div>
-                          <div class="text-outline text-[12px]">
-                            SUB (Surabaya) -&gt; SIN (Singapura)
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 font-mono font-medium">QZ-268</td>
-                      <td class="py-4 px-4">
-                        <div>24 Okt 2026, 11:45</div>
-                        <div class="text-outline text-[12px]">
-                          Estimasi tiba: 15:00 SGT
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="flex items-center gap-2">
-                          <div
-                            class="w-24 bg-surface-container-high h-2 rounded-full overflow-hidden"
-                          >
-                            <div class="bg-secondary h-full w-[95%]"></div>
-                          </div>
-                          <span class="text-[12px] text-outline">171/180</span>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >Delayed</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="tb-penerbangan" class="text-body-sm text-on-surface divide-y divide-surface-container"></tbody>
                 </table>
               </div>
+              <p id="kosong-penerbangan" class="hidden text-center text-outline py-8">Belum ada data.</p>
             </div>
-          </div>
-          <!-- Kelola Hotel -->
-          <div class="px-8 mb-8">
+          </section>
+          <section id="sec-hotel" data-sec class="hidden px-8 mb-8">
             <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
-                  <h3 class="text-headline-sm text-on-surface">
-                    Kelola Hotel &amp; Akomodasi
-                  </h3>
-                  <p class="text-body-sm text-outline">
-                    Monitoring ketersediaan kamar dan performa mitra hotel
-                  </p>
+                  <h3 class="text-headline-sm text-on-surface">Kelola Hotel &amp; Kamar</h3>
+                  <p class="text-body-sm text-outline">Data hotel, tipe kamar, tarif, dan stok</p>
                 </div>
-                <div class="flex items-center gap-3">
-                  <div
-                    class="bg-surface px-4 py-2 rounded-xl flex items-center gap-2"
-                  >
-                    <span
-                      class="material-symbols-outlined text-outline text-[20px]"
-                      >search</span
-                    >
-                    <input
-                      class="bg-transparent border-none outline-none text-body-sm text-on-surface placeholder:text-outline w-48"
-                      placeholder="Cari nama hotel..."
-                      type="text"
-                    />
-                  </div>
-                  <button
-                    class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all"
-                  >
-                    + Tambah Hotel
-                  </button>
-                </div>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr
-                      class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider"
-                    >
-                      <th class="py-4 px-4">Nama Hotel &amp; Lokasi</th>
-                      <th class="py-4 px-4">Tipe Kamar Utama</th>
-                      <th class="py-4 px-4">Ketersediaan</th>
-                      <th class="py-4 px-4">Tarif / Malam</th>
-                      <th class="py-4 px-4">Rating</th>
-                      <th class="py-4 px-4 text-right">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody
-                    class="text-body-sm text-on-surface divide-y divide-surface-container"
-                  >
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center font-bold text-primary"
-                        >
-                          MR
-                        </div>
-                        <div>
-                          <div class="font-medium">
-                            The Mulia Resort &amp; Villas
-                          </div>
-                          <div class="text-outline text-[12px]">
-                            Nusa Dua, Bali
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="font-medium">Grandeur Ocean Suite</div>
-                        <div class="text-outline text-[12px]">
-                          King Bed • Breakfast Included
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="inline-flex items-center justify-center whitespace-nowrap text-emerald-600 font-semibold bg-emerald-50 px-2.5 py-1 rounded-full text-label-md"
-                          >12 Kamar Tersedia</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 font-medium text-primary">
-                        Rp 3.850.000
-                      </td>
-                      <td class="py-4 px-4 flex items-center gap-1">
-                        <span
-                          class="material-symbols-outlined text-amber-500 text-[18px]"
-                          style="font-variation-settings: &quot;FILL&quot; 1"
-                          >star</span
-                        >
-                        <span class="font-semibold">4.9</span>
-                        <span class="text-outline text-[12px]"
-                          >(420 ulasan)</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center font-bold text-secondary"
-                        >
-                          IK
-                        </div>
-                        <div>
-                          <div class="font-medium">
-                            Hotel Indonesia Kempinski
-                          </div>
-                          <div class="text-outline text-[12px]">
-                            Menteng, Jakarta Pusat
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="font-medium">Deluxe City View</div>
-                        <div class="text-outline text-[12px]">
-                          Twin Beds • Room Only
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="inline-flex items-center justify-center whitespace-nowrap text-amber-600 font-semibold bg-amber-50 px-2.5 py-1 rounded-full text-label-md"
-                          >4 Kamar Tersedia</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 font-medium text-primary">
-                        Rp 2.400.000
-                      </td>
-                      <td class="py-4 px-4 flex items-center gap-1">
-                        <span
-                          class="material-symbols-outlined text-amber-500 text-[18px]"
-                          style="font-variation-settings: &quot;FILL&quot; 1"
-                          >star</span
-                        >
-                        <span class="font-semibold">4.8</span>
-                        <span class="text-outline text-[12px]"
-                          >(850 ulasan)</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-          <!-- Kelola Voucher -->
-          <div class="scrollbar-custom overflow-x-auto">
-            <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h3 class="text-headline-sm text-on-surface">
-                    Kelola Voucher &amp; Promo
-                  </h3>
-                  <p class="text-body-sm text-outline">
-                    Pengaturan kupon diskon dan promosi aktif
-                  </p>
-                </div>
-                <div class="flex items-center gap-3">
-                  <button
-                    class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all"
-                  >
-                    + Buat Voucher Baru
-                  </button>
-                </div>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr
-                      class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider"
-                    >
-                      <th class="py-4 px-4">Kode &amp; Judul Voucher</th>
-                      <th class="py-4 px-4">Diskon</th>
-                      <th class="py-4 px-4">Periode Berlaku</th>
-                      <th class="py-4 px-4">Penggunaan</th>
-                      <th class="py-4 px-4">Status</th>
-                      <th class="py-4 px-4 text-right">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody
-                    class="text-body-sm text-on-surface divide-y divide-surface-container"
-                  >
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center font-bold text-tertiary"
-                        >
-                          %
-                        </div>
-                        <div>
-                          <div class="font-medium font-mono">LIBURANSERU</div>
-                          <div class="text-outline text-[12px]">
-                            Diskon Hotel Domestik 20%
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 font-semibold text-primary">
-                        20% (Max Rp 200rb)
-                      </td>
-                      <td class="py-4 px-4 text-outline text-[12px]">
-                        20 Okt - 30 Nov 2026
-                      </td>
-                      <td class="py-4 px-4">342 / 500 kuota</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >Aktif</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4 flex items-center gap-3">
-                        <div
-                          class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center font-bold text-primary"
-                        >
-                          Rp
-                        </div>
-                        <div>
-                          <div class="font-medium font-mono">TERBANGHEMAT</div>
-                          <div class="text-outline text-[12px]">
-                            Cashback Tiket Pesawat
-                          </div>
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 font-semibold text-primary">
-                        Rp 50.000
-                      </td>
-                      <td class="py-4 px-4 text-outline text-[12px]">
-                        1 Okt - 31 Des 2026
-                      </td>
-                      <td class="py-4 px-4">1,200 / 2,000 kuota</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >Kadaluarsa</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >more_vert</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-          <!-- Lihat Pesanan / Order Tracking -->
-          <div class="px-8">
-            <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h3 class="text-headline-sm text-on-surface">
-                    Pelacakan Pesanan &amp; Transaksi (Lihat Pesanan)
-                  </h3>
-                  <p class="text-body-sm text-outline">
-                    Daftar transaksi terbaru dari seluruh layanan
-                  </p>
-                </div>
-                <div class="flex items-center gap-3">
-                  <div
-                    class="bg-surface px-4 py-2 rounded-xl flex items-center gap-2"
-                  >
-                    <span
-                      class="material-symbols-outlined text-outline text-[20px]"
-                      >search</span
-                    >
-                    <input
-                      class="bg-transparent border-none outline-none text-body-sm text-on-surface placeholder:text-outline w-48"
-                      placeholder="Cari ID pesanan..."
-                      type="text"
-                    />
-                  </div>
-                </div>
+                <div class="flex items-center gap-3"><button type="button" data-tambah="hotel" class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all">+ Tambah Hotel</button></div>
               </div>
               <div class="overflow-x-auto scrollbar-custom">
                 <table class="w-full text-left border-collapse">
                   <thead>
-                    <tr
-                      class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider"
-                    >
-                      <th class="py-4 px-4">ID Pesanan &amp; Layanan</th>
-                      <th class="py-4 px-4">Pelanggan</th>
-                      <th class="py-4 px-4">Tanggal Transaksi</th>
-                      <th class="py-4 px-4">Total Pembayaran</th>
-                      <th class="py-4 px-4">Status Pesanan</th>
-                      <th class="py-4 px-4 text-right">Aksi</th>
+                    <tr class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider">
+                      <th class="py-4 px-4">Nama Hotel &amp; Lokasi</th><th class="py-4 px-4">Tipe Kamar</th><th class="py-4 px-4">Kamar Tersedia</th><th class="py-4 px-4">Tarif / Malam</th><th class="py-4 px-4">Bintang</th><th class="py-4 px-4 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody
-                    class="text-body-sm text-on-surface divide-y divide-surface-container"
-                  >
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4">
-                        <div class="font-mono font-medium text-primary">
-                          #INV-94821
-                        </div>
-                        <div class="text-outline text-[12px]">
-                          Tiket Pesawat (GA-421)
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="font-medium">Budi Santoso</div>
-                        <div class="text-outline text-[12px]">
-                          budi@gmail.com
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 text-outline">24 Okt 2026, 07:12</td>
-                      <td class="py-4 px-4 font-medium">Rp 1.450.000</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >Selesai</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >visibility</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-surface-container transition-colors">
-                      <td class="py-4 px-4">
-                        <div class="font-mono font-medium text-primary">
-                          #INV-94820
-                        </div>
-                        <div class="text-outline text-[12px]">
-                          Hotel The Mulia Resort
-                        </div>
-                      </td>
-                      <td class="py-4 px-4">
-                        <div class="font-medium">Siti Rahma</div>
-                        <div class="text-outline text-[12px]">
-                          siti.r@gmail.com
-                        </div>
-                      </td>
-                      <td class="py-4 px-4 text-outline">24 Okt 2026, 06:45</td>
-                      <td class="py-4 px-4 font-medium">Rp 3.850.000</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="inline-flex items-center justify-center whitespace-nowrap bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-label-md font-semibold"
-                          >Pending</span
-                        >
-                      </td>
-                      <td class="py-4 px-4 text-right">
-                        <button
-                          class="p-2 rounded-xl hover:bg-surface-container-high text-on-surface-variant"
-                        >
-                          <span class="material-symbols-outlined text-[20px]"
-                            >visibility</span
-                          >
-                        </button>
-                      </td>
-                    </tr>
-                  </tbody>
+                  <tbody id="tb-hotel" class="text-body-sm text-on-surface divide-y divide-surface-container"></tbody>
                 </table>
               </div>
+              <p id="kosong-hotel" class="hidden text-center text-outline py-8">Belum ada data.</p>
             </div>
-          </div>
+          </section>
+          <section id="sec-voucher" data-sec class="hidden px-8 mb-8">
+            <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                  <h3 class="text-headline-sm text-on-surface">Kelola Voucher &amp; Promo</h3>
+                  <p class="text-body-sm text-outline">Kode diskon, kuota, dan masa berlaku</p>
+                </div>
+                <div class="flex items-center gap-3"><button type="button" data-tambah="voucher" class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-all">+ Buat Voucher Baru</button></div>
+              </div>
+              <div class="overflow-x-auto scrollbar-custom">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider">
+                      <th class="py-4 px-4">Kode Voucher</th><th class="py-4 px-4">Diskon</th><th class="py-4 px-4">Berlaku Sampai</th><th class="py-4 px-4">Penggunaan</th><th class="py-4 px-4">Status</th><th class="py-4 px-4 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tb-voucher" class="text-body-sm text-on-surface divide-y divide-surface-container"></tbody>
+                </table>
+              </div>
+              <p id="kosong-voucher" class="hidden text-center text-outline py-8">Belum ada data.</p>
+            </div>
+          </section>
+          <section id="sec-pesanan" data-sec class="hidden px-8 mb-8">
+            <div class="bg-surface-container-low rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                  <h3 class="text-headline-sm text-on-surface">Lihat Pesanan</h3>
+                  <p class="text-body-sm text-outline">Seluruh transaksi pesawat dan hotel</p>
+                </div>
+                <div class="flex items-center gap-3"><select id="filterStatus" class="bg-surface px-4 py-2 rounded-xl text-body-sm text-on-surface outline-none"><option value="">Semua status</option><option value="pending">Menunggu bayar</option><option value="paid">Lunas</option><option value="expired">Kedaluwarsa</option><option value="cancelled">Dibatalkan</option></select></div>
+              </div>
+              <div class="overflow-x-auto scrollbar-custom">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-surface-container-high text-label-md text-outline uppercase tracking-wider">
+                      <th class="py-4 px-4">Kode &amp; Layanan</th><th class="py-4 px-4">Pelanggan</th><th class="py-4 px-4">Tanggal Transaksi</th><th class="py-4 px-4">Total Pembayaran</th><th class="py-4 px-4">Status Pesanan</th><th class="py-4 px-4 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tb-pesanan" class="text-body-sm text-on-surface divide-y divide-surface-container"></tbody>
+                </table>
+              </div>
+              <p id="kosong-pesanan" class="hidden text-center text-outline py-8">Belum ada data.</p>
+            </div>
+          </section>
         </div>
       </main>
     </div>
     <script src="/auth.js"></script>
+    <script src="/User/app.js"></script>
+    <script src="admin-app.js"></script>
   </body>
 </html>
