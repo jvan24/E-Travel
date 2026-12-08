@@ -2,21 +2,21 @@
 
 Website e-travel untuk **mencari, memilih, dan memesan** tiket pesawat dan hotel secara online, dengan konsep seperti Traveloka. Proyek tugas kelompok yang dikembangkan dengan model SDLC **Waterfall**.
 
-> **Status:** frontend, database, dan backend autentikasi (daftar, login, logout, proteksi halaman per peran) sudah berjalan. API pencarian, pemesanan, voucher, dan pembayaran masih dalam pengerjaan.
+> **Status:** aplikasi sudah berjalan dari ujung ke ujung: daftar/login, cari pesawat dan hotel, pilih kursi, voucher, pemesanan, pembayaran simulasi dengan batas 15 menit, e-tiket, riwayat, simpanan, notifikasi, dan panel admin.
 
 ## Fitur
 
 | Fitur | Pesawat | Hotel |
 |-------|:-------:|:-----:|
-| Cari dan filter hasil (harga, maskapai/bintang) | Rencana | Rencana |
-| Voucher diskon | Rencana | Rencana |
-| Pilih kursi | Rencana | - |
-| Simpan penerbangan / hotel favorit | Rencana | Rencana |
-| Pembayaran simulasi + notifikasi status | Rencana | Rencana |
-| E-ticket dan riwayat pesanan | Rencana | Rencana |
-| Panel admin (kelola data, voucher, pesanan) | Rencana | Rencana |
+| Cari dan urutkan hasil (harga, waktu, bintang) | Ya | Ya |
+| Voucher diskon (persen/nominal, kuota, masa berlaku) | Ya | Ya |
+| Pilih kursi | Ya | - |
+| Simpan penerbangan / hotel favorit | Ya | Ya |
+| Pembayaran simulasi (batas 15 menit) + notifikasi status | Ya | Ya |
+| E-tiket (bisa dicetak) dan riwayat pesanan | Ya | Ya |
+| Panel admin (kelola data, voucher, pesanan, statistik) | Ya | Ya |
 
-Pencarian bisa dipakai tanpa login. Login diminta saat user akan memesan.
+Semua halaman user memerlukan login. Pembayaran hanya simulasi (tidak terhubung ke payment gateway).
 
 ## Teknologi
 
@@ -32,17 +32,23 @@ Pencarian bisa dipakai tanpa login. Login diminta saat user akan memesan.
 ```
 E-Travel/
 ├── Admin/
-│   ├── Admindashboard.html   # dashboard admin
-│   └── admin.js
+│   ├── Admindashboard.html   # panel admin (statistik, penerbangan, hotel, voucher, pesanan)
+│   ├── admin-app.js          # logika panel admin
+│   └── admin.js              # konfigurasi Tailwind
 ├── User/
-│   ├── Userdashboard.html    # dashboard user
-│   ├── Transaksi.html        # halaman transaksi
+│   ├── Userdashboard.html    # beranda: cari pesawat/hotel, voucher
+│   ├── Transaksi.html        # checkout, pembayaran, e-tiket
+│   ├── Riwayat.html          # riwayat pesanan
+│   ├── Tersimpan.html        # penerbangan/hotel tersimpan
+│   ├── app.js                # fungsi bersama (API, format, modal, notifikasi)
+│   ├── home.js, transaksi.js, riwayat.js, tersimpan.js
 │   ├── config.js
 │   └── tran.js
 ├── backend/
 │   ├── config/db.js        # koneksi MySQL
-│   ├── middleware/auth.js  # penjaga halaman (login / admin)
-│   ├── routes/auth.js      # API daftar, login, logout
+│   ├── lib/                # util validasi/transaksi, logika pesanan & voucher
+│   ├── middleware/auth.js  # penjaga halaman dan API (login / admin)
+│   ├── routes/             # auth, katalog, bookings, saved, notifications, admin
 │   ├── server.js
 │   └── .env.example        # contoh konfigurasi
 ├── database/
@@ -93,12 +99,22 @@ Buka **http://localhost:3000**. Server berhenti dengan pesan jelas jika `.env` b
 
 Agar bisa diakses dari HP/laptop teman di Wi-Fi yang sama, buka `http://IP-LAPTOP:3000` (cek IP dengan `ipconfig`) dan izinkan port 3000 di firewall.
 
-| Endpoint | Fungsi |
-|----------|--------|
-| `POST /api/auth/register` | Daftar akun baru (peran selalu `user`) |
-| `POST /api/auth/login` | Login, mengembalikan `role` |
-| `GET /api/auth/me` | Data user yang sedang login |
-| `POST /api/auth/logout` | Keluar |
+| Endpoint | Fungsi | Akses |
+|----------|--------|-------|
+| `POST /api/auth/register`, `/login`, `/logout`; `GET /api/auth/me` | Akun dan sesi | Publik / login |
+| `GET /api/airports` | Daftar bandara | Publik |
+| `GET /api/flights?asal&tujuan&tanggal&penumpang&urut` | Cari penerbangan | Publik |
+| `GET /api/flights/:id`, `/api/flights/:id/seats` | Detail dan peta kursi | Publik |
+| `GET /api/hotels?q&urut`, `/api/hotels/kota`, `/api/hotels/:id` | Cari hotel dan kamar | Publik |
+| `GET /api/vouchers/aktif` | Voucher yang masih berlaku | Publik |
+| `POST /api/vouchers/check` | Hitung diskon voucher | Login |
+| `GET/POST /api/bookings`, `GET /api/bookings/:kode` | Daftar, buat, dan lihat pesanan | Login |
+| `POST /api/bookings/:kode/pay`, `/cancel` | Bayar (simulasi) dan batalkan | Login |
+| `GET/POST /api/saved`, `DELETE /api/saved/:tipe/:id` | Simpanan | Login |
+| `GET /api/notifications`, `POST .../read`, `.../read-all` | Notifikasi | Login |
+| `/api/admin/*` | Statistik, CRUD penerbangan/hotel/kamar/voucher, daftar dan pembatalan pesanan | Admin |
+
+Aturan bisnis: pesanan belum dibayar otomatis kedaluwarsa setelah 15 menit (kursi, stok kamar, dan kuota voucher dikembalikan); maksimal 5 pesanan belum dibayar per user; kursi, stok, dan kuota voucher dikunci di dalam transaksi database sehingga tidak bisa terjual ganda.
 
 Folder `/User` hanya bisa dibuka setelah login, dan `/Admin` hanya untuk admin. Login dibatasi 5 kali gagal per 15 menit per email dan alamat IP.
 
@@ -161,10 +177,16 @@ Setelah login, sistem memeriksa `role`: user diarahkan ke beranda, admin ke dash
 - [x] Database: `schema.sql` dan `seed.sql`
 - [x] Frontend: halaman login, dashboard user dan admin, halaman transaksi
 - [x] Backend autentikasi: daftar, login, logout, proteksi halaman
-- [ ] Fase 1: cari penerbangan, voucher, pembayaran simulasi, e-ticket
-- [ ] Fase 2: pilih kursi, simpan penerbangan, notifikasi pembayaran
-- [ ] Fase 3: modul hotel
+- [x] Fase 1: cari penerbangan, voucher, pembayaran simulasi, e-tiket
+- [x] Fase 2: pilih kursi, simpan penerbangan, notifikasi pembayaran
+- [x] Fase 3: modul hotel dan panel admin
 - [ ] Pengujian dan dokumentasi akhir
+
+## Catatan Penting
+
+- Tanggal penerbangan di `seed.sql` dibuat relatif terhadap hari seed dijalankan (2 sampai 9 hari ke depan). Setelah lewat, jadwal tampil kosong: jalankan ulang `schema.sql` dan `seed.sql`, atau tambah jadwal lewat panel admin.
+- Panel admin dirancang untuk layar desktop. Halaman user sudah menyesuaikan layar ponsel.
+- Setelah mengubah file di folder `User/` atau `Admin/`, cukup muat ulang browser. Setelah mengubah kode di `backend/`, jalankan ulang `npm start`.
 
 ## Catatan Pengembangan
 

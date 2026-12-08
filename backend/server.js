@@ -17,6 +17,13 @@ if (kosong.length > 0) {
 
 const db = require('./config/db');
 const authRoutes = require('./routes/auth');
+const katalogRoutes = require('./routes/katalog');
+const bookingRoutes = require('./routes/bookings');
+const savedRoutes = require('./routes/saved');
+const notifRoutes = require('./routes/notifications');
+const adminRoutes = require('./routes/admin');
+const { sapuKedaluwarsa } = require('./lib/pesanan');
+const { ApiError } = require('./lib/util');
 const { requireLogin, requireAdmin } = require('./middleware/auth');
 
 const app = express();
@@ -61,6 +68,11 @@ app.use('/User', requireLogin, express.static(path.join(ROOT, 'User')));
 
 // Rute API
 app.use('/api/auth', authRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/saved', savedRoutes);
+app.use('/api/notifications', notifRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api', katalogRoutes);
 app.use('/api', (req, res) => {
   res.status(404).json({ message: 'Endpoint tidak ditemukan' });
 });
@@ -70,12 +82,25 @@ app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ message: 'Format JSON tidak valid' });
   }
+  if (err instanceof ApiError) {
+    return res.status(err.status).json({ message: err.message });
+  }
   console.error(err);
   const status = err.status >= 400 && err.status < 500 ? err.status : 500;
   res.status(status).json({
     message: status === 500 ? 'Terjadi kesalahan pada server' : 'Permintaan tidak valid'
   });
 });
+
+// Pesanan yang tidak dibayar dalam 15 menit dikedaluwarsakan otomatis (dicek tiap 30 detik)
+let galatTerakhir = '';
+setInterval(() => {
+  sapuKedaluwarsa().then(() => { galatTerakhir = ''; }).catch((err) => {
+    const pesan = err.code || err.message;
+    if (pesan !== galatTerakhir) console.warn(`Gagal memeriksa pesanan kedaluwarsa: ${pesan}`);
+    galatTerakhir = pesan;
+  });
+}, 30 * 1000).unref();
 
 app.listen(PORT, () => {
   console.log(`Server E-Travel berjalan di http://localhost:${PORT}`);
